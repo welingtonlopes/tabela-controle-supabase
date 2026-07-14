@@ -1,0 +1,3 @@
+UPDATE public.leads
+SET status = {{ SelectNovoStatus.selectedOptionValue }}
+WHERE id = {{ TableLoads.selectedRow.id }};

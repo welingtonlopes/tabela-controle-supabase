@@ -1,0 +1,10 @@
+SELECT * FROM public.leads
+WHERE 
+  -- Filtro de busca por nome ou empresa (se estiver vazio, traz tudo)
+  (nome ILIKE {{ '%' + InputBusca.text + '%' }} OR empresa ILIKE {{ '%' + InputBusca.text + '%' }})
+  -- Filtro de status (se não selecionar nada, traz todos os status)
+  AND ({{ SelectStatus.selectedOptionValue === "" || SelectStatus.selectedOptionValue === undefined }} OR status = {{ SelectStatus.selectedOptionValue }})
+ORDER BY id ASC
+-- Paginação pelo Servidor utilizando LIMIT e OFFSET do AppSmith
+LIMIT {{ TableLoads.pageSize }}
+OFFSET {{ TableLoads.pageOffset }};
